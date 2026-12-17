@@ -11,11 +11,11 @@
   
   <style>
     :root {
-      --bg-paper: #CBDFBD;       /* 배경색 */
-      --text-ink: #2C2925;       /* 기본 본문 글씨색 */
-      --text-muted: #586652;     /* 보조 텍스트색 */
+      --bg-paper: #FFFFFF;       /* 하얀색 배경 */
+      --text-ink: #1F1F1F;       /* 기본 본문 글씨색 */
+      --text-muted: #767676;     /* 보조 텍스트색 */
       --accent-red: #9E2A2B;     /* 선택된 메뉴의 붉은 계열 포인트색 */
-      --border-line: #A9C09A;    /* 구분선 */
+      --border-line: #E5E5E5;    /* 구분선 */
     }
 
     * {
@@ -41,7 +41,7 @@
     header {
       display: flex;
       justify-content: center;
-      gap: 64px; /* 글씨가 커진 만큼 메뉴 사이 간격도 넓게 */
+      gap: 64px;
       padding-bottom: 36px;
       margin-bottom: 64px;
       border-bottom: 1px solid var(--border-line);
@@ -51,7 +51,7 @@
       background: none;
       border: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.9rem; /* 메뉴 글씨 크기 확 키움 */
+      font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--text-ink);
@@ -112,7 +112,6 @@
       letter-spacing: 0.08em;
     }
 
-    /* 모바일 화면에서는 글씨가 잘리지 않게 자동 조절 */
     @media (max-width: 520px) {
       header {
         gap: 32px;
