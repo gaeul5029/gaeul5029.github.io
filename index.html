@@ -6,15 +6,16 @@
   <title>ARCHE & AUTUMN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- 고운바탕(본문) + Montserrat(메뉴 & 영문 타이틀) -->
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- 고운바탕(본문) + Montserrat 700(볼드체 메뉴) -->
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --bg-paper: #F7F4EE;
-      --text-ink: #2C2925;
-      --text-muted: #8C857B;
-      --border-line: #E0D9CE;
+      --bg-paper: #CBDFBD;       /* 배경색 */
+      --text-ink: #2C2925;       /* 기본 본문 글씨색 */
+      --text-muted: #586652;     /* 보조 텍스트색 */
+      --accent-red: #9E2A2B;     /* 선택된 메뉴의 붉은 계열 포인트색 */
+      --border-line: #A9C09A;    /* 구분선 */
     }
 
     * {
@@ -32,7 +33,7 @@
     }
 
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 80px 0 120px;
     }
@@ -40,8 +41,8 @@
     header {
       display: flex;
       justify-content: center;
-      gap: 48px;
-      padding-bottom: 32px;
+      gap: 64px; /* 글씨가 커진 만큼 메뉴 사이 간격도 넓게 */
+      padding-bottom: 36px;
       margin-bottom: 64px;
       border-bottom: 1px solid var(--border-line);
     }
@@ -49,25 +50,22 @@
     .menu-btn {
       background: none;
       border: none;
-      font-family: 'Montserrat', sans-serif; /* Montserrat 적용 */
-      font-size: 0.95rem;
-      font-weight: 400;
-      letter-spacing: 0.22em; /* 대문자 느낌 살리는 넉넉한 자간 */
-      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.9rem; /* 메뉴 글씨 크기 확 키움 */
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-ink);
       cursor: pointer;
-      padding-bottom: 6px;
-      border-bottom: 1.5px solid transparent;
-      transition: all 0.25s ease;
+      padding-bottom: 4px;
+      transition: color 0.25s ease;
     }
 
     .menu-btn:hover {
-      color: var(--text-ink);
+      color: var(--accent-red);
     }
 
     .menu-btn.active {
-      color: var(--text-ink);
-      font-weight: 600;
-      border-bottom: 1.5px solid var(--text-ink);
+      color: var(--accent-red);
     }
 
     .section {
@@ -85,9 +83,9 @@
     }
 
     .section-title {
-      font-family: 'Montserrat', sans-serif; /* 본문 큰 제목에도 통일감 */
+      font-family: 'Montserrat', sans-serif;
       font-size: 1.3rem;
-      font-weight: 500;
+      font-weight: 700;
       margin-bottom: 12px;
       letter-spacing: 0.14em;
     }
@@ -112,6 +110,16 @@
       font-size: 0.75rem;
       color: var(--text-muted);
       letter-spacing: 0.08em;
+    }
+
+    /* 모바일 화면에서는 글씨가 잘리지 않게 자동 조절 */
+    @media (max-width: 520px) {
+      header {
+        gap: 32px;
+      }
+      .menu-btn {
+        font-size: 1.35rem;
+      }
     }
   </style>
 </head>
