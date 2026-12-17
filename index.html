@@ -6,15 +6,14 @@
   <title>ARCHE & AUTUMN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- 고운바탕(본문) + Montserrat 700(볼드체 메뉴) -->
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
   
   <style>
     :root {
       --bg-paper: #FFFFFF;       /* 하얀색 배경 */
-      --text-ink: #1F1F1F;       /* 기본 본문 글씨색 */
+      --text-ink: #1F1F1F;       /* 기본 글씨색 */
       --text-muted: #767676;     /* 보조 텍스트색 */
-      --accent-red: #9E2A2B;     /* 선택된 메뉴의 붉은 계열 포인트색 */
+      --accent-red: #9E2A2B;     /* 선택된 메뉴 붉은 포인트색 */
       --border-line: #E5E5E5;    /* 구분선 */
     }
 
@@ -35,6 +34,17 @@
     .container {
       max-width: 720px;
       margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;   /* 처음엔 화면 정중앙에 배치 */
+      padding: 40px 0;
+      transition: all 0.5s ease;
+    }
+
+    /* 메뉴가 선택된 이후(상단으로 올라간 상태) */
+    .container.entered {
+      justify-content: flex-start;
       padding: 80px 0 120px;
     }
 
@@ -42,22 +52,34 @@
       display: flex;
       justify-content: center;
       gap: 64px;
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 1px solid transparent; /* 처음엔 밑줄 숨김 */
+      transition: all 0.5s ease;
+    }
+
+    .container.entered header {
       padding-bottom: 36px;
       margin-bottom: 64px;
-      border-bottom: 1px solid var(--border-line);
+      border-bottom-color: var(--border-line); /* 위로 올라간 뒤 구분선 등장 */
     }
 
     .menu-btn {
       background: none;
       border: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.9rem;
+      font-size: 2.2rem;         /* 첫 화면에서 더 시원하게 보이도록 키움 */
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--text-ink);
       cursor: pointer;
       padding-bottom: 4px;
-      transition: color 0.25s ease;
+      transition: color 0.25s ease, font-size 0.5s ease;
+    }
+
+    /* 상단으로 올라간 뒤에는 적당한 크기로 살짝 안정감 있게 */
+    .container.entered .menu-btn {
+      font-size: 1.9rem;
     }
 
     .menu-btn:hover {
@@ -68,9 +90,18 @@
       color: var(--accent-red);
     }
 
+    /* 본문 영역: 처음엔 숨김 */
+    main {
+      display: none;
+    }
+
+    .container.entered main {
+      display: block;
+    }
+
     .section {
       display: none;
-      animation: fadeIn 0.4s ease;
+      animation: fadeIn 0.45s ease;
     }
 
     .section.active {
@@ -78,7 +109,7 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -104,6 +135,7 @@
     }
 
     footer {
+      display: none;
       margin-top: 100px;
       text-align: center;
       font-family: 'Montserrat', sans-serif;
@@ -112,11 +144,18 @@
       letter-spacing: 0.08em;
     }
 
+    .container.entered footer {
+      display: block;
+    }
+
     @media (max-width: 520px) {
       header {
         gap: 32px;
       }
       .menu-btn {
+        font-size: 1.5rem;
+      }
+      .container.entered .menu-btn {
         font-size: 1.35rem;
       }
     }
@@ -124,14 +163,14 @@
 </head>
 <body>
 
-  <div class="container">
+  <div class="container" id="container">
     <header>
-      <button class="menu-btn active" onclick="openTab('arche', this)">ARCHE</button>
+      <button class="menu-btn" onclick="openTab('arche', this)">ARCHE</button>
       <button class="menu-btn" onclick="openTab('autumn', this)">AUTUMN</button>
     </header>
 
     <main>
-      <section id="arche" class="section active">
+      <section id="arche" class="section">
         <h1 class="section-title">ARCHE</h1>
         <p class="section-desc">본질과 근원, 그리고 나의 프로젝트에 대한 기록.</p>
         <div class="placeholder-box">
@@ -155,8 +194,12 @@
 
   <script>
     function openTab(tabName, button) {
+      const container = document.getElementById('container');
+      container.classList.add('entered');
+
       document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+
       document.getElementById(tabName).classList.add('active');
       button.classList.add('active');
     }
