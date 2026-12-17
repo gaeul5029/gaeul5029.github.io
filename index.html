@@ -105,3 +105,50 @@
       margin-top: 100px;
       text-align: center;
       font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <button class="menu-btn active" onclick="openTab('arche', this)">ARCHE</button>
+      <button class="menu-btn" onclick="openTab('autumn', this)">AUTUMN</button>
+    </header>
+
+    <main>
+      <section id="arche" class="section active">
+        <h1 class="section-title">ARCHE</h1>
+        <p class="section-desc">본질과 근원, 그리고 나의 프로젝트에 대한 기록.</p>
+        <div class="placeholder-box">
+          여기에 ARCHE와 관련된 소개나 글, 아카이브를 채워 넣을 수 있어요.
+        </div>
+      </section>
+
+      <section id="autumn" class="section">
+        <h1 class="section-title">AUTUMN</h1>
+        <p class="section-desc">계절의 결을 따라 써 내려가는 담백한 일상과 일기.</p>
+        <div class="placeholder-box">
+          여기에 AUTUMN의 첫 번째 일기를 적어볼 수 있어요.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 gaeul5029.github.io
+    </footer>
+  </div>
+
+  <script>
+    function openTab(tabName, button) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(tabName).classList.add('active');
+      button.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
