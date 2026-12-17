@@ -203,6 +203,66 @@
       display: block;
     }
 
+    /* ===== AUTUMN 날짜별 일기 목록 스타일 ===== */
+    .diary-list {
+      border-top: 1px solid var(--border-line);
+    }
+
+    .diary-item {
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .diary-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Gowun Batang', serif;
+      color: var(--text-ink);
+      transition: color 0.25s ease;
+    }
+
+    .diary-header:hover {
+      color: var(--accent-red);
+    }
+
+    .diary-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .diary-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .diary-body {
+      display: none;
+      padding: 8px 4px 32px;
+      font-size: 0.98rem;
+      color: #333333;
+      line-height: 2;
+      white-space: pre-line;
+    }
+
+    .diary-item.open .diary-body {
+      display: block;
+      animation: tabFade 0.4s ease;
+    }
+
+    .diary-item.open .diary-title {
+      color: var(--accent-red);
+    }
+
     footer {
       margin-top: 100px;
       text-align: center;
@@ -227,6 +287,13 @@
       }
       .container.entered .menu-btn {
         font-size: 1.35rem;
+      }
+      .diary-header {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .diary-date {
+        margin-left: 0;
       }
     }
   </style>
@@ -269,8 +336,20 @@
         <div id="autumn-content" class="private-content">
           <h1 class="section-title">AUTUMN</h1>
           <p class="section-desc">계절의 결을 따라 써 내려가는 담백한 일상과 일기.</p>
-          <div class="placeholder-box">
-            비밀번호가 맞았습니다! 여기에 AUTUMN의 첫 번째 일기를 채워 넣을 수 있어요.
+
+          <!-- ===== 일기 목록 (새 일기는 이 안 맨 위에 추가!) ===== -->
+          <div class="diary-list">
+            
+            <!-- 일기 1 -->
+            <div class="diary-item">
+              <button class="diary-header" onclick="toggleDiary(this)">
+                <span class="diary-title">방황하는 30대와 AI</span>
+                <span class="diary-date">2026.12.17 THU</span>
+              </button>
+              <div class="diary-body">세상이 너무 좋아졌다. AI 없이 어떻게 살아 왔지? 이제는 AI 없이 살 수 없다.
+나는 방황하는 30대가 되어버렸다.</div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -317,6 +396,11 @@
         input.value = '';
         input.focus();
       }
+    }
+
+    function toggleDiary(button) {
+      const item = button.parentElement;
+      item.classList.toggle('open');
     }
   </script>
 
