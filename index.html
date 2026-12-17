@@ -2,10 +2,42 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>awa — 첫 번째 기록</title>
-</head>
-<body style="background:#F7F4EE; color:#2C2925; font-family:serif; max-width:600px; margin:80px auto; padding:0 20px; line-height:1.8;">
-  <h1>안녕하세요, 나의 첫 웹사이트입니다.</h1>
-  <p>여기서부터 차근차근 나만의 공간으로 꾸며갈 예정이에요.</p>
-</body>
-</html>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCHE & AUTUMN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-paper: #F7F4EE;
+      --text-ink: #2C2925;
+      --text-muted: #8C857B;
+      --border-line: #E0D9CE;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Gowun Batang', serif;
+      line-height: 1.9;
+      padding: 0 24px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 0 120px;
+    }
+
+    /* ===== 상단 메뉴 (ARCHE / AUTUMN) ===== */
+    header {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
