@@ -36,8 +36,72 @@
       padding: 80px 0 120px;
     }
 
-    /* ===== 상단 메뉴 (ARCHE / AUTUMN) ===== */
     header {
       display: flex;
       justify-content: center;
       gap: 48px;
+      padding-bottom: 32px;
+      margin-bottom: 64px;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .menu-btn:hover {
+      color: var(--text-ink);
+    }
+
+    .menu-btn.active {
+      color: var(--text-ink);
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--text-ink);
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+    }
+
+    .placeholder-box {
+      padding: 36px 24px;
+      border: 1px dashed var(--border-line);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 100px;
+      text-align: center;
+      font-size: 0.8rem;
